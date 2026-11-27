@@ -1,34 +1,35 @@
 import discord
+from discord.ext import commands
 
+# import fungsi
 from bot_logic import gen_pass
 
 # Variabel intents menyimpan hak istimewa bot
 intents = discord.Intents.default()
 # Mengaktifkan hak istimewa message-reading
 intents.message_content = True
-# Membuat bot di variabel klien dan mentransfernya hak istimewa
-client = discord.Client(intents=intents)
 
-@client.event
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
 async def on_ready():
-print(f'Kita telah masuk sebagai {client.user}')
-
-@client.event
-async def on_message(message):
-if message.author == client.user:
-return
-if message.content.startswith('$halo'):
-await message.channel.send("Hi!")
-elif message.content.startswith('$bye'):
-await message.channel.send("\U0001f642")
-else:
-await message.channel.send(message.content)
-
-client.run("TOKEN BOT KAMU HARUS ADA DI SINI!")
+    print(f'Kita telah masuk sebagai {bot.user}')
 
 @bot.command()
 async def joined(ctx, member: discord.Member):
     """Says when a member joined."""
     await ctx.send(f'{member.name} joined {discord.utils.format_dt(member.joined_at)}')
 
-bot.run('token')
+@bot.command()
+async def halo(ctx):
+    await ctx.send("Hi! saya adalah bot python pro")
+
+@bot.command()
+async def bye(ctx):
+    await ctx.send("\U0001f642")
+
+@bot.command()
+async def generate_pass(ctx):
+    await ctx.send(gen_pass(15))
+
+bot.run("MASUKKAN_TOKEN_BOT_KAMU_DI_SINI")
